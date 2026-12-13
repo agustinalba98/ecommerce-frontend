@@ -25,6 +25,11 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+      # GitHub Pages no hace fallback al index.html para rutas internas
+      # (ej. /payment/success): sirve este 404.html para que React Router
+      # arranque y renderice la ruta correcta.
+      - run: cp dist/index.html dist/404.html
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
