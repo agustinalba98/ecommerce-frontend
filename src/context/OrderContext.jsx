@@ -37,8 +37,8 @@ export function OrderProvider({ children }) {
         const items = order.map((item) => ({ id: item.id ?? item._id, title: item.name, quantity: item.quantity, unit_price: Number(item.price), currency_id: 'ARS' }));
         // Se registra la orden ANTES de redirigir a Mercado Pago: si el usuario
         // cierra la pestaña o el pago falla, la queda igual en el backend.
-        await createOrder();
-        const { data } = await api.post('/payments/create-preference', { items });
+        const { order: createdOrder } = await createOrder();
+        const { data } = await api.post('/payments/create-preference', { items, orderId: createdOrder._id });
         const initPoint = data.init_point ?? data.initPoint;
         if (!initPoint) throw new Error('El servidor no devolvió el enlace de pago.');
         window.location.href = initPoint;
