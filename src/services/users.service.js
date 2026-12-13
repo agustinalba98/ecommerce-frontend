@@ -1,27 +1,35 @@
-import axios from "axios";
-import { BASE_URL } from "./products.service";
+import api from "./api.js";
 
-export const getUsers = async () => {
-  const res = await axios.get(`${BASE_URL}/users`);
-  return res.data;
-};
+export async function getUsers() {
 
-export const getUserById = async (id) => {
-  const res = await axios.get(`${BASE_URL}/users/${id}`);
-  return res.data;
-};
+  const response = await api.get(`/users`);
 
-export const createUser = async (data) => {
-  const res = await axios.post(`${BASE_URL}/users`, data);
-  return res.data;
-};
+  const usuarios = response.data.users ?? response.data;
 
-export const updateUser = async (id, data) => {
-  const res = await axios.put(`${BASE_URL}/users/${id}`, data);
-  return res.data;
-};
+  return usuarios;
 
-export const deleteUser = async (id) => {
-  const res = await axios.delete(`${BASE_URL}/users/${id}`);
-  return res.data;
-};
+}
+
+export async function getUserById(id) {
+
+  const response = await api.get(`/users/${id}`);
+
+  const usuario = response.data.user ?? response.data;
+
+  return usuario;
+}
+
+export async function createUser(data) {
+  const response = await api.post('/users', data);
+  return response.data;
+}
+
+export async function updateUser(id, data) {
+  const response = await api.put(`/users/${id}`, data);
+  return response.data;
+}
+
+export async function deleteUser(id) {
+  const response = await api.delete(`/users/${id}`);
+  return response.data;
+}

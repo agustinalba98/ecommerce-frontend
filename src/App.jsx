@@ -14,6 +14,8 @@ import AdminUsers from './pages/admin/users/AdminUsers'
 import ProductDetail from './pages/product-detail/ProductDetail'
 import NotFound from './pages/not-found/NotFound'
 import CartSidebar from './components/cart/CartSidebar'
+import ProtectedRoute from './components/ProtectedRoute'
+import PaymentResult from './pages/payment/PaymentResult'
 
 
 function App() {
@@ -35,8 +37,11 @@ function App() {
           <Route path="/cart" element={<Cart />} />
 
           {/* Rutas de administración */}
-          <Route path="/admin/products" element={<AdminProducts />} />
-          <Route path="/admin/users" element={<AdminUsers />} />
+          <Route path="/payment/success" element={<PaymentResult />} />
+          <Route path="/payment/failure" element={<PaymentResult />} />
+          <Route path="/payment/pending" element={<PaymentResult />} />
+          <Route path="/admin/products" element={<ProtectedRoute requiredRole="admin"><AdminProducts /></ProtectedRoute>} />
+          <Route path="/admin/users" element={<ProtectedRoute requiredRole="admin"><AdminUsers /></ProtectedRoute>} />
 
           <Route path="*" element={<NotFound />} />
         </Routes>

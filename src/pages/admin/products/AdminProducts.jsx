@@ -17,7 +17,8 @@ function AdminProducts() {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [editingProductId, setEditingProductId] = useState(null);
-    const { register, handleSubmit, setValue, reset, formState: { errors } } = useForm();
+    const [editingProductImage, setEditingProductImage] = useState('');
+    const { register, handleSubmit, reset, formState: { errors } } = useForm();
 
     async function obtenerProductos() {
         try {
@@ -53,6 +54,7 @@ function AdminProducts() {
                 })
             }
             setEditingProductId(null);
+            setEditingProductImage('');
             reset();
             await obtenerProductos();
         } catch (error) {
@@ -95,12 +97,14 @@ function AdminProducts() {
     function handleEdit(id) {
         const productoEditar = products.find(producto => producto.id === id);
         if (productoEditar) {
-            setValue("image", productoEditar.image);
-            setValue("name", productoEditar.name);
-            setValue("description", productoEditar.description);
-            setValue("category", productoEditar.category);
-            setValue("price", productoEditar.price);
-            setValue("stock", productoEditar.stock);
+            setEditingProductImage(productoEditar.image);
+            reset({
+                name: productoEditar.name,
+                description: productoEditar.description,
+                category: productoEditar.category,
+                price: productoEditar.price,
+                stock: productoEditar.stock,
+            });
             setEditingProductId(productoEditar.id);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -108,6 +112,7 @@ function AdminProducts() {
 
     function handleCancelEdit() {
         setEditingProductId(null);
+        setEditingProductImage('');
         reset();
     }
 
@@ -125,13 +130,22 @@ function AdminProducts() {
                         <h2>{editingProductId ? 'Editar producto' : 'Ingreso de nuevo producto'}</h2>
                         <form className="product-form" onSubmit={handleSubmit(envioFormulario)}>
                             <div className="form-group">
-                                <label htmlFor="foto">Foto del producto (URL):</label>
+                                <label htmlFor="foto">Imagen del producto:</label>
                                 <input
-                                    type="url"
+                                    type="file"
                                     id="foto"
-                                    {...register("image", { required: "La imagen es requerida" })}
-                                    placeholder="https://.../imagen.jpg"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    {...register("image", {
+                                        validate: (files) => {
+                                            const file = files?.[0];
+                                            if (!file) return editingProductId || 'Seleccioná una imagen';
+                                            if (file.size > 5 * 1024 * 1024) return 'La imagen no puede superar los 5 MB';
+                                            return ['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || 'Usá una imagen JPG, PNG o WEBP';
+                                        },
+                                    })}
                                 />
+                                <small>Formatos JPG, PNG o WEBP; máximo 5 MB.{editingProductId ? ' Si no elegís otra, se conserva la imagen actual.' : ''}</small>
+                                {editingProductImage && <img src={editingProductImage} alt="Imagen actual del producto" width="100" />}
                                 {errors.image && <span className="error">{errors.image.message}</span>}
                             </div>
 

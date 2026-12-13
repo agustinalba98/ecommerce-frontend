@@ -19,6 +19,7 @@ function Cart() {
         clearOrder,
         totalItems,
         totalPrice,
+        checkout,
     } = useOrder();
 
     async function handleClear() {
@@ -35,13 +36,16 @@ function Cart() {
         }
     }
 
-    function handleCheckout() {
-        Swal.fire({
-            icon: 'success',
-            title: '¡Gracias por tu compra!',
-            text: `Tu pedido de ${totalItems} producto(s) por $${Number(totalPrice).toLocaleString('es-AR')} fue registrado.`,
-        });
-        clearOrder();
+    async function handleCheckout() {
+        try {
+            if (!localStorage.getItem('token')) {
+                await Swal.fire({ icon: 'info', title: 'Iniciá sesión', text: 'Necesitás una cuenta para finalizar la compra.' });
+                return;
+            }
+            await checkout();
+        } catch (error) {
+            Swal.fire({ icon: 'error', title: 'No se pudo iniciar el pago', text: error.response?.data?.message || error.message || 'Intentá nuevamente.' });
+        }
     }
 
     if (order.length === 0) {

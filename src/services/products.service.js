@@ -1,29 +1,54 @@
-import axios from "axios";
+import api from "./api.js";
 
-export const BASE_URL = "https://6ab063dbee9c55c910bfa5c7.mockapi.io";
+export async function getProducts() {
 
-export const getProducts = async () => {
-  const res = await axios.get(`${BASE_URL}/products`);
-  return res.data;
-};
+  const response = await api.get (`/products`);
 
-export const getProductById = async (id) => {
-  const res = await axios.get(`${BASE_URL}/products/${id}`);
-  return res.data;
-};
+  const productos = response.data.products ?? response.data;
 
-export const createProduct = async (data) => {
-  const payload = { ...data, createdAt: new Date().toISOString() };
-  const res = await axios.post(`${BASE_URL}/products`, payload);
-  return res.data;
-};
+  return Array.isArray(productos) ? productos.map(normalizeProduct) : productos;
+}
 
-export const updateProduct = async (id, data) => {
-  const res = await axios.put(`${BASE_URL}/products/${id}`, data);
-  return res.data;
-};
+export async function getProductById(id) {
+  const response = await api.get(`/products/${id}`);
+  
+  const producto = response.data.product ?? response.data;
 
-export const deleteProduct = async (id) => {
-  const res = await axios.delete(`${BASE_URL}/products/${id}`);
-  return res.data;
-};
+  return normalizeProduct(producto);
+}
+
+function normalizeProduct(product) {
+  if (!product || typeof product !== 'object') return product;
+  return { ...product, id: product.id ?? product._id };
+}
+
+export async function createProduct(data) {
+  const response = await api.post('/products', toProductFormData(data));
+  return normalizeProduct(response.data.product ?? response.data);
+}
+
+export async function updateProduct(id, data) {
+  const response = await api.put(`/products/${id}`, toProductFormData(data));
+  return normalizeProduct(response.data.product ?? response.data);
+}
+
+function toProductFormData(data) {
+  const formData = new FormData();
+  Object.entries(data).forEach(([key, value]) => {
+    if (key === 'image') {
+      const file = value instanceof File ? value : value?.[0];
+      if (file instanceof File) formData.append('image', file);
+      else if (typeof value === 'string' && value) formData.append('image', value);
+      return;
+    }
+    if (value !== undefined && value !== null) formData.append(key, String(value));
+  });
+  return formData;
+}
+
+export async function deleteProduct(id) {
+  const response = await api.delete(`/products/${id}`);
+  return response.data;
+}
+
+export const BASE_URL = api.defaults.baseURL;
