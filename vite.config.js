@@ -4,7 +4,7 @@ import babel from '@rolldown/plugin-babel'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/HTML-A-React-MockAPI/',
+  base: '/ecommerce-frontend/',
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] })

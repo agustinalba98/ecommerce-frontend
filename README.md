@@ -5,7 +5,7 @@ Tercera entrega: frontend en **React + React Router** conectado a un **backend p
 (`backend-ecommerce`), con **autenticación JWT**, carrito de compras global, imágenes en
 **Cloudinary** y pagos con **MercadoPago Checkout Pro**.
 
-**Sitio publicado:** https://agustinalba98.github.io/HTML-A-React-MockAPI/
+**Sitio publicado:** https://agustinalba98.github.io/ecommerce-frontend/
 **Backend:** https://backend-ecommerce-9xa2.onrender.com
 
 ## Tecnologías utilizadas
@@ -79,8 +79,8 @@ src/
 ## Pasos para clonar e instalar
 
 ```bash
-git clone https://github.com/agustinalba98/HTML-A-React-MockAPI.git
-cd HTML-A-React-MockAPI
+git clone https://github.com/agustinalba98/ecommerce-frontend.git
+cd ecommerce-frontend
 npm install
 npm run dev
 ```

@@ -8,7 +8,7 @@ import { AuthProvider } from './context/AuthContext.jsx'
 
 createRoot(document.getElementById('root')).render(
 
-    <BrowserRouter basename="/HTML-A-React-MockAPI">
+    <BrowserRouter basename="/ecommerce-frontend">
 
       <StrictMode>
         <OrderProvider>
